@@ -23,3 +23,8 @@ IP-CIDR,54.208.0.0/13,no-resolve
 IP-CIDR,52.0.0.0/11,no-resolve
 IP-CIDR,3.80.0.0/12,no-resolve
 IP-CIDR,3.208.0.0/12,no-resolve
+# 2026-11-29 实测新增捕获端口: 33059, 37561(TCP)/37000~59390(UDP), 33029, 33073
+IP-CIDR,34.228.0.0/16,no-resolve
+IP-CIDR,54.174.0.0/15,no-resolve
+IP-CIDR,54.226.0.0/15,no-resolve
+IP-CIDR,98.84.0.0/16,no-resolve
