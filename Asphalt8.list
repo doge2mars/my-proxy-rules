@@ -1,6 +1,15 @@
-# > Asphalt 8 (狂野飙车8) & Gameloft 游戏专项分流规则
+# > Asphalt 8 (狂野飙车8) & Gameloft 游戏专项分流规则（大厅域名部分）
 # 维护仓库: doge2mars/my-proxy-rules
-# 作用: 保证大厅登录 (gameloft.com) 与对战房间 (AWS 美东纯IP服务器) 100% 走同一出口，彻底解决断线与异地封号
+# 作用: 保证大厅登录、商城、存档同步等 (gameloft.com) 统一走 🎮 游戏平台，与对战房间保持 100% 同出口
+#
+# ⚠️ 【2026-12-02 架构升级说明（方案 A）】
+# 1. 原先本文件中包含的“不限端口 AWS 美东 IP-CIDR”已全部移除：
+#    - 原因1: 不限端口的大段 AWS CIDR（如 52.0.0.0/11、18.232.0.0/14）在 Redir-Host 模式下会误伤托管在 AWS 的普通 443 网页与流媒体。
+#    - 原因2: A8 对战房每次随机分配 AWS us-east-1 EC2 IP，逐段手动补 /15 容易变成“打地鼠”。
+# 2. 现已将纯 IP 对战房升级为【端口锁 32000-60000 + AWS 美东(us-east-1) 全量 EC2 51 段】Mihomo 原生 AND 复合规则：
+#    - 生效位置: 软路由 OpenClash 自定义规则 (/etc/openclash/custom/openclash_custom_rules.list)
+#    - 为什么放 OpenClash 自定义规则: N150 SubConverter v0.9.1-36573b3-mihomo 不透传 AND 规则，故直接由 OpenClash 加载。
+#    - 永久备份与迁移恢复文件: 同仓库目录下的 Asphalt8_Mihomo_AND.yaml
 
 # === [1. Gameloft 大厅、匹配与 API 域名] ===
 DOMAIN-SUFFIX,gameloft.com
@@ -11,24 +20,3 @@ DOMAIN-SUFFIX,gameloft.it
 DOMAIN-SUFFIX,gameloft-sns.com
 DOMAIN-KEYWORD,gameloft
 DOMAIN-KEYWORD,asphalt8
-
-# === [2. Gameloft A8 多人房间集群 (AWS 美东对战服务器网段与高频IP)] ===
-# 实测捕获端口: 33052, 33098, 35893 等高位对战房
-IP-CIDR,100.59.0.0/16,no-resolve
-IP-CIDR,100.31.0.0/16,no-resolve
-IP-CIDR,100.51.0.0/16,no-resolve
-IP-CIDR,18.232.0.0/14,no-resolve
-IP-CIDR,54.88.0.0/16,no-resolve
-IP-CIDR,54.208.0.0/13,no-resolve
-IP-CIDR,52.0.0.0/11,no-resolve
-IP-CIDR,3.80.0.0/12,no-resolve
-IP-CIDR,3.208.0.0/12,no-resolve
-# 2026-11-29 实测新增捕获端口: 33059, 37561(TCP)/37000~59390(UDP), 33029, 33073
-IP-CIDR,34.228.0.0/16,no-resolve
-IP-CIDR,54.174.0.0/15,no-resolve
-IP-CIDR,54.226.0.0/15,no-resolve
-IP-CIDR,98.84.0.0/16,no-resolve
-# 2026-11-30 ~ 12-02 实测新增捕获端口: 33613, 37761, 44065
-IP-CIDR,54.144.0.0/15,no-resolve
-IP-CIDR,54.162.0.0/15,no-resolve
-IP-CIDR,54.242.0.0/15,no-resolve
