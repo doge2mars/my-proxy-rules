@@ -1,9 +1,9 @@
 rules:
   # =================================================================
   # 狂野飙车8 (Asphalt 8) 联机对战房 — 端口锁 + AWS 美东(us-east-1) 复合规则 (方案 A)
-  # 1. 核心目的: 解决 A8 对战房纯 IP + 高位端口(32000-60000) 每次随机分配 AWS EC2 导致漏网、
+  # 1. 核心目的: 解决 A8 对战房纯 IP + 高位端口(32000-65535) 每次随机分配 AWS EC2 导致漏网、
   #    大厅(DIRECT)与房间(代理)出口 IP 撕裂引起的启动前退出/断线/封号。
-  # 2. 为什么加端口锁(32000-60000)而不直接写整段 IP-CIDR:
+  # 2. 为什么加端口锁(32000-65535)而不直接写整段 IP-CIDR:
   #    仅拦截 TCP/UDP 高位对战端口，完全不碰 80/443 网页、AI(443/3478)、流媒体(Netflix/Disney+等)与自建节点。
   # 3. 为什么放在 OpenClash 自定义规则而非 Subconverter Asphalt8.list:
   #    N150 使用的 SubConverter v0.9.1-36573b3-mihomo 不透传 Mihomo AND 复合规则，故由软路由直接加载；
@@ -14,54 +14,54 @@ rules:
   # 6. GitHub 备份与一键回滚: 完整备份于 doge2mars/my-proxy-rules/Asphalt8_Mihomo_AND.yaml；
   #    若发现误伤其他美东高位端口应用，注释或删除本区块并重新应用 OpenClash 配置即可 10 秒回滚。
   # =================================================================
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,3.80.0.0/12,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,3.208.0.0/12,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,3.224.0.0/12,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,13.128.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,13.130.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,13.216.0.0/13,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,16.56.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,18.204.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,18.208.0.0/13,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,18.232.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,23.20.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,32.192.0.0/12,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,34.192.0.0/12,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,34.224.0.0/12,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,35.153.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,35.168.0.0/13,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,44.192.0.0/11,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,50.16.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,50.19.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.0.0.0/13,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.20.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.44.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.54.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.70.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.72.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.86.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.90.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,52.200.0.0/13,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.80.0.0/13,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.88.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.144.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.152.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.156.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.160.0.0/13,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.172.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.196.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.198.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.204.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.208.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.221.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.224.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.234.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.236.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,54.242.0.0/15,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,98.80.0.0/12,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,100.24.0.0/13,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,100.48.0.0/12,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,107.20.0.0/14,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,174.129.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,184.73.0.0/16,no-resolve)),🎮 游戏平台
-  - AND,((DST-PORT,32000-60000),(IP-CIDR,184.192.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,3.80.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,3.208.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,3.224.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,13.128.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,13.130.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,13.216.0.0/13,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,16.56.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,18.204.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,18.208.0.0/13,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,18.232.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,23.20.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,32.192.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,34.192.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,34.224.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,35.153.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,35.168.0.0/13,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,44.192.0.0/11,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,50.16.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,50.19.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.0.0.0/13,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.20.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.44.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.54.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.70.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.72.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.86.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.90.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,52.200.0.0/13,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.80.0.0/13,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.88.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.144.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.152.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.156.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.160.0.0/13,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.172.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.196.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.198.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.204.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.208.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.221.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.224.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.234.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.236.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,54.242.0.0/15,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,98.80.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,100.24.0.0/13,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,100.48.0.0/12,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,107.20.0.0/14,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,174.129.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,184.73.0.0/16,no-resolve)),🎮 游戏平台
+  - AND,((DST-PORT,32000-65535),(IP-CIDR,184.192.0.0/12,no-resolve)),🎮 游戏平台

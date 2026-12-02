@@ -6,7 +6,7 @@
 # 1. 原先本文件中包含的“不限端口 AWS 美东 IP-CIDR”已全部移除：
 #    - 原因1: 不限端口的大段 AWS CIDR（如 52.0.0.0/11、18.232.0.0/14）在 Redir-Host 模式下会误伤托管在 AWS 的普通 443 网页与流媒体。
 #    - 原因2: A8 对战房每次随机分配 AWS us-east-1 EC2 IP，逐段手动补 /15 容易变成“打地鼠”。
-# 2. 现已将纯 IP 对战房升级为【端口锁 32000-60000 + AWS 美东(us-east-1) 全量 EC2 51 段】Mihomo 原生 AND 复合规则：
+# 2. 现已将纯 IP 对战房升级为【端口锁 32000-65535 + AWS 美东(us-east-1) 全量 EC2 51 段】Mihomo 原生 AND 复合规则：
 #    - 生效位置: 软路由 OpenClash 自定义规则 (/etc/openclash/custom/openclash_custom_rules.list)
 #    - 为什么放 OpenClash 自定义规则: N150 SubConverter v0.9.1-36573b3-mihomo 不透传 AND 规则，故直接由 OpenClash 加载。
 #    - 永久备份与迁移恢复文件: 同仓库目录下的 Asphalt8_Mihomo_AND.yaml
