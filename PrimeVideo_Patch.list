@@ -1,0 +1,31 @@
+# NAME: PrimeVideo_Patch
+# DESC: 补全 blackmatrix7/AmazonPrimeVideo.list 漏掉的 Prime Video 鉴权、播放、配置与海报子域名（避免误伤亚马逊购物主站）
+# UPDATED: 2026-12-04
+
+# 1. 核心播放与设备鉴权 API（补齐 atv-ext 及欧亚区域后缀）
+DOMAIN-SUFFIX,atv-ext.amazon.com
+DOMAIN-SUFFIX,atv-ext-eu.amazon.com
+DOMAIN-SUFFIX,atv-ext-fe.amazon.com
+DOMAIN-SUFFIX,atv-ps-eu.amazon.com
+DOMAIN-SUFFIX,atv-ps-fe.amazon.com
+DOMAIN-SUFFIX,atv-ps.amazon.co.uk
+DOMAIN-SUFFIX,atv-ps.amazon.de
+DOMAIN-SUFFIX,atv-ps.amazon.co.jp
+
+# 2. 跨区/欧区/亚太账号 API 与埋点
+DOMAIN,api.amazon.de
+DOMAIN-SUFFIX,fls-eu.amazon.com
+DOMAIN-SUFFIX,fls-fe.amazon.com
+
+# 3. Prime Video 客户端远程配置（Arcus）与 Mac 客户端开关
+DOMAIN,arcus-uswest.amazon.com
+DOMAIN,arcus-useast.amazon.com
+DOMAIN,arcus-eu.amazon.com
+DOMAIN,arcus-fe.amazon.com
+DOMAIN-KEYWORD,aivmacapp
+
+# 4. Prime Video 海报与静态图片 CDN（纯图片，不影响购物）
+DOMAIN-SUFFIX,ssl-images-amazon.com
+
+# 5. 实测捕获的 Prime Video 客户端 AWS IoT 精准会话域名
+DOMAIN,azs4zit8dg28f-ats.iot.ap-northeast-2.amazonaws.com
