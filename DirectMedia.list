@@ -1,8 +1,9 @@
 # > GoFilm & LunaTV Domestic Direct Media Rules
 # Updated: 2026-11-04 (Added ikun, ryplay, modujx, dytt, tyyszy CDN/image keywords)
 # Total root domains: 96
-
 # === [1. 高优先级核心采集站与切片CDN关键字通配 (通杀所有衍生CDN/图床)] ===
+# === [2. 具体域名后缀列表 (DOMAIN-SUFFIX)] ===
+DOMAIN,live.yang-1989.eu.org
 DOMAIN-KEYWORD,360zy
 DOMAIN-KEYWORD,baofeng
 DOMAIN-KEYWORD,bfeng
@@ -53,8 +54,6 @@ DOMAIN-KEYWORD,xinlangapi
 DOMAIN-KEYWORD,xinlangtupian
 DOMAIN-KEYWORD,xltupian
 DOMAIN-KEYWORD,zuidapi
-
-# === [2. 具体域名后缀列表 (DOMAIN-SUFFIX)] ===
 DOMAIN-SUFFIX,360zy.com
 DOMAIN-SUFFIX,360zy.net
 DOMAIN-SUFFIX,360zy.tv
@@ -69,6 +68,7 @@ DOMAIN-SUFFIX,bfeng10.com
 DOMAIN-SUFFIX,bfeng11.com
 DOMAIN-SUFFIX,bfllvip.com
 DOMAIN-SUFFIX,bfvp26.com
+DOMAIN-SUFFIX,bfvvs.com
 DOMAIN-SUFFIX,bfzy.tv
 DOMAIN-SUFFIX,bfzyapi.com
 DOMAIN-SUFFIX,bfzypic.com
@@ -83,7 +83,7 @@ DOMAIN-SUFFIX,dytt-movies.com
 DOMAIN-SUFFIX,dytt-tupian.com
 DOMAIN-SUFFIX,dytt-tv.com
 DOMAIN-SUFFIX,dyttzyapi.com
-DOMAIN,live.yang-1989.eu.org
+DOMAIN-SUFFIX,feifeixiang.com
 DOMAIN-SUFFIX,fengbao10.com
 DOMAIN-SUFFIX,fengbao11.com
 DOMAIN-SUFFIX,fengbao12.com
@@ -92,9 +92,14 @@ DOMAIN-SUFFIX,fengbao14.com
 DOMAIN-SUFFIX,fengbao8.com
 DOMAIN-SUFFIX,fffgood.com
 DOMAIN-SUFFIX,ffzyapi.com
+DOMAIN-SUFFIX,gsuus.com
+DOMAIN-SUFFIX,gszyi.com
 DOMAIN-SUFFIX,guangsuapi.com
 DOMAIN-SUFFIX,guoluche.com
 DOMAIN-SUFFIX,haohuazy.com
+DOMAIN-SUFFIX,hhmage.com
+DOMAIN-SUFFIX,hhuus.com
+DOMAIN-SUFFIX,hhwenjian.com
 DOMAIN-SUFFIX,hhzyapi.com
 DOMAIN-SUFFIX,hongniuzy.com
 DOMAIN-SUFFIX,hongniuzy2.com
@@ -105,14 +110,19 @@ DOMAIN-SUFFIX,ikunzyapi.com
 DOMAIN-SUFFIX,imgzy360.com
 DOMAIN-SUFFIX,iqiyizyapi.com
 DOMAIN-SUFFIX,iqiyizyimg.com
+DOMAIN-SUFFIX,jinyingimage.com
 DOMAIN-SUFFIX,jinyingzy.com
 DOMAIN-SUFFIX,jisuimage.com
+DOMAIN-SUFFIX,jisuzyv.com
 DOMAIN-SUFFIX,jszyapi.com
 DOMAIN-SUFFIX,jyzyapi.com
 DOMAIN-SUFFIX,lovedan.net
+DOMAIN-SUFFIX,ly166.com
 DOMAIN-SUFFIX,lzcaiji.com
 DOMAIN-SUFFIX,maotaizy.cc
+DOMAIN-SUFFIX,maowushi.com
 DOMAIN-SUFFIX,maoyanapi.top
+DOMAIN-SUFFIX,maoyanplay.top
 DOMAIN-SUFFIX,maoyanzy.com
 DOMAIN-SUFFIX,mdzyapi.com
 DOMAIN-SUFFIX,mdzypic.com
@@ -122,6 +132,7 @@ DOMAIN-SUFFIX,modujx12.com
 DOMAIN-SUFFIX,modujx17.com
 DOMAIN-SUFFIX,moduzy.net
 DOMAIN-SUFFIX,mtzy.me
+DOMAIN-SUFFIX,mtzy2.com
 DOMAIN-SUFFIX,p2100.net
 DOMAIN-SUFFIX,picbf.com
 DOMAIN-SUFFIX,ppqrrs.com
@@ -138,16 +149,22 @@ DOMAIN-SUFFIX,ryplay9.com
 DOMAIN-SUFFIX,ryzyw.com
 DOMAIN-SUFFIX,subocaiji.com
 DOMAIN-SUFFIX,subozy.com
+DOMAIN-SUFFIX,tix8opu.cn
+DOMAIN-SUFFIX,tscjzy.com
 DOMAIN-SUFFIX,tyyszy.com
 DOMAIN-SUFFIX,ukuapi88.com
+DOMAIN-SUFFIX,ukubf8.com
 DOMAIN-SUFFIX,ukuzy.com
 DOMAIN-SUFFIX,viptulz.com
 DOMAIN-SUFFIX,wolongzyw.com
 DOMAIN-SUFFIX,wujinapi.me
+DOMAIN-SUFFIX,wujintupian.com
 DOMAIN-SUFFIX,wujinzy.com
 DOMAIN-SUFFIX,wwzy.tv
 DOMAIN-SUFFIX,xinlangapi.com
 DOMAIN-SUFFIX,xinlangtupian.com
 DOMAIN-SUFFIX,xltupian.com
+DOMAIN-SUFFIX,ymuuy.com
 DOMAIN-SUFFIX,zuida.xyz
 DOMAIN-SUFFIX,zuidapi.com
+DOMAIN-SUFFIX,zuidazym3u8.com
