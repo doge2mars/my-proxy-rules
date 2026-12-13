@@ -124,17 +124,33 @@ CONFIG_FILE="$1"
 
     # =========================================================================
     # [2026-12-04] 自动将全部均衡策略组升级为 sticky-sessions（按设备分摊流量）
-    # [2026-12-13] 自动补全自建 VLESS 中转节点 udp: true，并在 MATCH 末尾追加
-    #              NETWORK,UDP,REJECT 防止 UDP 命中不支持 UDP 的节点时回退 DIRECT 泄漏真实 IP
+    # [2026-12-13] 自动补全自建 VLESS 中转节点 udp: true，剔除不稳定 AnyTLS 节点，
+    #              并在 MATCH 末尾追加 NETWORK,UDP,REJECT 防回退 DIRECT 泄漏真实 IP
     # =========================================================================
     ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
       begin
         val = YAML.load_file('$CONFIG_FILE')
         if val.is_a?(Hash)
+          anytls_names = []
+          if val['proxies'].is_a?(Array)
+            val['proxies'].reject! do |p|
+              if p.is_a?(Hash) && p['type'].to_s.downcase == 'anytls'
+                anytls_names << p['name']
+                true
+              else
+                false
+              end
+            end
+          end
+
           lb_changed = 0
           if val['proxy-groups'].is_a?(Array)
             val['proxy-groups'].each do |g|
               next unless g.is_a?(Hash)
+              if !anytls_names.empty? && g['proxies'].is_a?(Array)
+                filtered = g['proxies'] - anytls_names
+                g['proxies'] = filtered unless filtered.empty?
+              end
               if g['type'] == 'load-balance' && g['name'].to_s.include?('均衡')
                 g['strategy'] = 'sticky-sessions'
                 lb_changed += 1
@@ -159,9 +175,10 @@ CONFIG_FILE="$1"
             udp_guard_added = true
           end
 
-          if lb_changed > 0 || udp_changed > 0 || udp_guard_added
+          if !anytls_names.empty? || lb_changed > 0 || udp_changed > 0 || udp_guard_added
             YAML.dump(val, '$CONFIG_FILE')
             File.open('$LOG_FILE', 'a') do |f|
+              f.puts(\"${LOGTIME} [Info] Custom Overwrite: 已剔除 #{anytls_names.size} 个 AnyTLS 协议节点\") unless anytls_names.empty?
               f.puts(\"${LOGTIME} [Info] Custom Overwrite: 已将 #{lb_changed} 个均衡策略组升级为 sticky-sessions\") if lb_changed > 0
               f.puts(\"${LOGTIME} [Info] Custom Overwrite: 已为 #{udp_changed} 个 VLESS 中转节点补全 udp: true\") if udp_changed > 0
               f.puts(\"${LOGTIME} [Info] Custom Overwrite: 已在规则末尾追加 NETWORK,UDP,REJECT 防泄漏兜底\") if udp_guard_added
