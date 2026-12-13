@@ -124,28 +124,52 @@ CONFIG_FILE="$1"
 
     # =========================================================================
     # [2026-12-04] 自动将全部均衡策略组升级为 sticky-sessions（按设备分摊流量）
-    # 说明: Subconverter 默认输出 consistent-hashing（仅按目标域名哈希，多设备看油管仍挤在同一节点）；
-    #       改为 sticky-sessions 后按「源设备IP + 目标」做粘性哈希，不同设备各走各线、单设备不乱跳。
+    # [2026-12-13] 自动补全自建 VLESS 中转节点 udp: true，并在 MATCH 末尾追加
+    #              NETWORK,UDP,REJECT 防止 UDP 命中不支持 UDP 的节点时回退 DIRECT 泄漏真实 IP
     # =========================================================================
     ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
       begin
         val = YAML.load_file('$CONFIG_FILE')
-        if val.is_a?(Hash) && val['proxy-groups'].is_a?(Array)
-          changed = 0
-          val['proxy-groups'].each do |g|
-            next unless g.is_a?(Hash)
-            if g['type'] == 'load-balance' && g['name'].to_s.include?('均衡')
-              g['strategy'] = 'sticky-sessions'
-              changed += 1
+        if val.is_a?(Hash)
+          lb_changed = 0
+          if val['proxy-groups'].is_a?(Array)
+            val['proxy-groups'].each do |g|
+              next unless g.is_a?(Hash)
+              if g['type'] == 'load-balance' && g['name'].to_s.include?('均衡')
+                g['strategy'] = 'sticky-sessions'
+                lb_changed += 1
+              end
             end
           end
-          if changed > 0
+
+          udp_changed = 0
+          if val['proxies'].is_a?(Array)
+            val['proxies'].each do |p|
+              next unless p.is_a?(Hash)
+              if p['type'] == 'vless' && p['dialer-proxy'] && p['udp'] != true
+                p['udp'] = true
+                udp_changed += 1
+              end
+            end
+          end
+
+          udp_guard_added = false
+          if val['rules'].is_a?(Array) && val['rules'].last != 'NETWORK,UDP,REJECT'
+            val['rules'] << 'NETWORK,UDP,REJECT'
+            udp_guard_added = true
+          end
+
+          if lb_changed > 0 || udp_changed > 0 || udp_guard_added
             YAML.dump(val, '$CONFIG_FILE')
-            File.open('$LOG_FILE', 'a') { |f| f.puts(\"${LOGTIME} [Info] Custom Overwrite: 已将 #{changed} 个均衡策略组升级为 sticky-sessions\") }
+            File.open('$LOG_FILE', 'a') do |f|
+              f.puts(\"${LOGTIME} [Info] Custom Overwrite: 已将 #{lb_changed} 个均衡策略组升级为 sticky-sessions\") if lb_changed > 0
+              f.puts(\"${LOGTIME} [Info] Custom Overwrite: 已为 #{udp_changed} 个 VLESS 中转节点补全 udp: true\") if udp_changed > 0
+              f.puts(\"${LOGTIME} [Info] Custom Overwrite: 已在规则末尾追加 NETWORK,UDP,REJECT 防泄漏兜底\") if udp_guard_added
+            end
           end
         end
       rescue Exception => e
-        File.open('$LOG_FILE', 'a') { |f| f.puts(\"${LOGTIME} [Error] Custom Overwrite sticky-sessions 失败: #{e.message}\") }
+        File.open('$LOG_FILE', 'a') { |f| f.puts(\"${LOGTIME} [Error] Custom Overwrite 执行失败: #{e.message}\") }
       end
     "
 
