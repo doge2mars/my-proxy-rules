@@ -1,0 +1,11 @@
+! 个人自定义拦截（custom_block.txt）
+! 格式: ||域名^  —— 拦该域名及全部子域名
+! 这里的规则构建时自动升为 $important，能压过上游的放行规则
+! 改完提交即可，GitHub Actions 会自动重建 AdGuardHome.txt
+!
+! 例（去掉行首的 ! 生效）:
+! ||ads.example.com^
+
+! EasyList 中未被其他源覆盖的独有 2 条（2026-12-15 实测抄入，弃用 EasyList 后不丢）
+||umytkgwgilwjg.website^
+||ydjmnkbzpgomt.site^

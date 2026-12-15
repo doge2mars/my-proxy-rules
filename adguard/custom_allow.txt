@@ -1,0 +1,8 @@
+! 个人自定义放行（custom_allow.txt）
+! 格式: @@||域名^  —— 放行该域名及全部子域名
+! 某个 App/网站被误杀时，把它的域名加到这里
+! 这里的规则构建时自动升为 $important，能压过上游的拦截规则
+! 改完提交即可，GitHub Actions 会自动重建 AdGuardHome.txt
+!
+! 例（去掉行首的 ! 生效）:
+! @@||example.com^
