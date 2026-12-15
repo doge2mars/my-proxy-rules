@@ -1,0 +1,38 @@
+name: 自动更新 AdGuard Home 合并拦截列表
+
+on:
+  schedule:
+    # 每天北京时间凌晨 04:10 (UTC 20:10)，与 AI 规则的 04:00 错开
+    - cron: '10 20 * * *'
+  workflow_dispatch: # 支持手动点击按钮一键立即执行
+  push:
+    # 改了自定义规则或构建脚本就立即重建；成品文件不在触发路径里，不会循环
+    paths:
+      - 'adguard/custom_block.txt'
+      - 'adguard/custom_allow.txt'
+      - 'update_adguard.py'
+      - '.github/workflows/update_adguard.yml'
+
+jobs:
+  update-adguard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: 执行合并构建脚本
+        run: python update_adguard.py
+
+      - name: 提交并推送成品列表
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add adguard/AdGuardHome.txt
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: 自动同步 AdGuard Home 合并拦截列表" && git push)
