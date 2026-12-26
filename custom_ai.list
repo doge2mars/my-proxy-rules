@@ -99,3 +99,7 @@ DOMAIN-KEYWORD,generativeai
 # --- Meta Muse 移动端连通性握手端点补全 ---
 DOMAIN,www.facebook.com
 DOMAIN,m.facebook.com
+
+# --- Meta Muse 登录鉴权 (Instagram SSO / CDN) ---
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,cdninstagram.com
